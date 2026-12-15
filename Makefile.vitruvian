@@ -1,0 +1,12 @@
+# The Konsole Tracker add-on on Vitruvian (make -f Makefile.vitruvian, then ./package-vitruvian.sh).
+OUT := out-vitruvian
+
+all: $(OUT)/OpenKonsole
+
+$(OUT)/OpenKonsole: OpenKonsole.cpp OpenKonsole.h icon.rdef
+	mkdir -p $(OUT)
+	$(CXX) -std=c++17 -O2 -Wall -fPIC -shared $$(pkg-config --cflags vos) OpenKonsole.cpp -o $@ $$(pkg-config --libs vos) -lbe -ltracker
+	rc -o $(OUT)/icon.rsrc icon.rdef
+	xres -o $@ $(OUT)/icon.rsrc
+
+.PHONY: all
