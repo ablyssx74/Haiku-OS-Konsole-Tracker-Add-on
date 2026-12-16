@@ -4,7 +4,7 @@
 set -e
 umask 022   # (the folders in the package must not be group-writable)
 cd "$(dirname "$0")"
-ver=$(tr -d 'v \r\n' < VERSION)-3
+ver=$(tr -d 'v \r\n' < VERSION)-4
 vos=$(dpkg-query -W -f='${Version}' vos)
 root=$(mktemp -d)
 chmod 755 "$root"
@@ -23,7 +23,7 @@ Package: konsole-tracker-addon
 Version: $ver
 Architecture: amd64
 Maintainer: ablyssx74 <noreply@users.noreply.github.com>
-Depends: vos (= $vos), libc6, libstdc++6, konsole
+Depends: vos (>= 0.7.0+git250), vos (<< 0.8~), libc6, libstdc++6, konsole
 Section: utils
 Priority: optional
 Description: Tracker add-on that opens Konsole in a folder, for Vitruvian
